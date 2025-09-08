@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <!-- Cambio: forzar ancho de diseño de escritorio para que móviles muestren el mismo layout -->
+  <meta name="viewport" content="width=1100, initial-scale=1" />
+  <title>Alexander — Propuestas</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --lima: #bff01a; /* lima brillante */
+      --lima-dark: #9ad014;
+      --black: #0b0b0b;
+      --bg: #f8f8f9;
+      --card-white: #ffffff;
+      --muted: #6b6b6b;
+      --glass: rgba(255,255,255,0.65);
+      --blur: 8px;
+      --max-width: 1100px;
+      --accent: linear-gradient(135deg, rgba(191,240,26,0.95), rgba(154,208,20,0.9));
+    }
+
+    /* Reset / base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg) 0%, #ffffff 100%);
+      color:#111;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-y:scroll;
+      line-height:1.35;
+    }
+
+/* TOP STRIPE – ahora relativa, no fija */
+.top-stripe {
+  position: relative;        /* antes era fixed */
+  top: auto;                 /* elimina top fijo */
+  left: auto;                /* elimina left fijo */
+  width: 100%;
+  height: 18vh;              /* altura proporcional menor */
+  min-height: 100px;         /* altura mínima */
+  max-height: 160px;         /* altura máxima */
+
+  background-color:#6fbe23;
+  background-image: url("franja/imagen.jpeg");
+  background-repeat: no-repeat;
+ background-position: left top;
+background-size: auto 100%;
+
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 28px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transform: translateZ(0);
+  overflow: hidden;
+}
+
+/* Capa semitransparente para que el texto siga legible */
+.top-stripe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.25); /* ajustar si querés más oscuro */
+  z-index: 0;
+}
+
+/* Contenido por encima de la franja */
+.top-stripe > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Logo y título */
+.logo-wrap {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.logo-box {
+  width: 60px;
+  height: 60px;
+  background: var(--black);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  font-size: 18px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+.site-title {
+  font-weight: 700;
+  font-size: 18px;
+  color: #0a0a0a;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Top-right small photo placeholder */
+.top-photo-placeholder {
+  width: 86px;
+  height: 86px;
+  background: var(--black);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  display: inline-block;
+  margin-left: 16px;
+  flex: 0 0 auto;
+  position: relative;
+  overflow: hidden;
+  transition: transform .35s cubic-bezier(.2,.9,.2,1);
+  cursor: pointer;
+}
+.top-photo-placeholder:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+/* MAIN – ajusta el padding para la franja relativa */
+main {
+  padding-top: 18vh;     /* coincide con altura de la franja */
+  min-height: 100px;     /* asegura espacio mínimo */
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding-bottom: 160px;
+}
+
+
+
+    .container{
+      width:100%;
+      max-width: var(--max-width);
+      padding:32px;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:start;
+    }
+
+    /* Left column: title + scrollable proposals */
+    .left{
+      min-height: 70vh;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .hero{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      align-items:flex-start;
+    }
+    .eyebrow{
+      text-transform:uppercase;
+      font-weight:700;
+      font-size:12px;
+      color:var(--muted);
+      letter-spacing:1px;
+    }
+    .hero h1{
+      margin:0;
+      font-size:40px;
+      line-height:1;
+      letter-spacing:-1px;
+    }
+    .hero p.lead{
+      margin:0;
+      color: #333;
+      max-width:680px;
+      font-size:16px;
+    }
+
+    /* proposals column (scrollable in-page) */
+    .proposals-wrap{
+      margin-top:6px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0.8));
+      border-radius:14px;
+      padding:18px;
+      box-shadow: 0 10px 30px rgba(20,20,20,0.05);
+      backdrop-filter: blur(var(--blur));
+      border: 1px solid rgba(10,10,10,0.03);
+      overflow:hidden;
+    }
+
+    .proposals-viewport{
+      height:60vh;
+      overflow-y:auto;
+      scroll-behavior: smooth;
+      padding-right:8px;
+    }
+
+    /* custom scrollbar */
+    .proposals-viewport::-webkit-scrollbar{ width:10px }
+    .proposals-viewport::-webkit-scrollbar-thumb{
+      background:linear-gradient(180deg,#d7f48c,#bff01a);
+      border-radius:10px;
+    }
+    .proposals-viewport::-webkit-scrollbar-track{ background:transparent }
+
+    .proposal{
+      display:block;
+      background:var(--card-white);
+      border-radius:12px;
+      padding:18px;
+      margin:12px 0;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+      transform: translateY(28px) scale(.995);
+      opacity:0;
+      transition: all .65s cubic-bezier(.2,.9,.2,1);
+      will-change: transform, opacity;
+      border-left: 8px solid transparent;
+    }
+
+    .proposal:nth-child(odd){ border-left-color: var(--lima-dark) }
+    .proposal:nth-child(even){ border-left-color: var(--lima) }
+
+    .proposal h3{
+      margin:0 0 8px 0;
+      font-size:18px;
+      font-weight:700;
+    }
+    .proposal p{
+      margin:0;
+      color:#333;
+    }
+
+    /* When in view */
+    .proposal.in-view{
+      opacity:1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Accent numbers */
+    .num{
+      display:inline-block;
+      min-width:44px;
+      height:44px;
+      border-radius:10px;
+      background:var(--accent);
+      color:#0b0b0b;
+      font-weight:800;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-right:12px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+      font-size:16px;
+    }
+
+    .proposal-header{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      margin-bottom:8px;
+    }
+
+    /* Right column: big photo square + caption */
+    .right{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      align-items:center;
+    }
+
+    .big-photo{
+      width:100%;
+      max-width:420px;
+      height:420px;
+      background:var(--black);
+      border-radius:12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:800;
+      font-size:26px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .big-photo .overlay-label{
+      position:absolute;
+      bottom:8px;
+      left:12px;
+      font-weight:700;
+      background: rgba(0,0,0,0.45);
+      color:white;
+      padding:6px 10px;
+      border-radius:8px;
+      backdrop-filter: blur(4px);
+      font-size:14px;
+    }
+
+    .candidate-name{
+      font-weight:900;
+      font-size:20px;
+      margin-top:6px;
+      color:#0b0b0b;
+      text-transform:none;
+    }
+
+    /* Floating mini-cards for extra polish (decor) */
+    .floating-card{
+      position:fixed;
+      left:20px;
+      bottom:30px;
+      background:var(--card-white);
+      border-radius:12px;
+      padding:10px 14px;
+      box-shadow: 0 8px 26px rgba(0,0,0,0.09);
+      display:flex;
+      gap:12px;
+      align-items:center;
+      z-index:50;
+      transform:translateZ(0);
+    }
+    .floating-card .dot{ width:12px; height:12px; border-radius:50%; background:var(--lima-dark); box-shadow: 0 6px 14px rgba(154,208,20,0.15); }
+
+    /* Responsive */
+    @media (max-width:980px){
+      .container{ grid-template-columns: 1fr; padding:20px }
+      .right{ order:-1; align-items:flex-start }
+      .big-photo{ width:100%; height:320px; max-width:none }
+    }
+
+    /* Subtle entrance animation for hero */
+    .hero, .proposals-wrap, .big-photo{
+      opacity:0;
+      transform: translateY(12px);
+      transition: all .7s cubic-bezier(.2,.9,.2,1) .15s;
+    }
+    .loaded .hero, .loaded .proposals-wrap, .loaded .big-photo{
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    /* small helper for "scroll to next" */
+    .scroll-hint{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      margin-top:8px;
+      color:var(--muted);
+      cursor:pointer;
+      font-size:14px;
+    }
+
+    /* nice focus for inputs (if any) */
+    input, button, textarea{ font-family:inherit; }
+
+    /* form styles for future use */
+    .join-form{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      margin-top:14px;
+    }
+    .join-form input, .join-form button{
+      padding:12px 14px;
+      border-radius:8px;
+      border:1px solid rgba(10,10,10,0.06);
+    }
+    .join-form button{
+      background:var(--lima);
+      font-weight:800;
+      cursor:pointer;
+      border:0;
+    }
+
+    /* small animated floating stripes */
+    .stripe-anim{
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:220px;
+      background: linear-gradient(120deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+      pointer-events:none;
+      z-index:0;
+      mix-blend-mode: overlay;
+      opacity:0.6;
+    }
+/* NUEVA SECCIÓN: cargos */
+.cargos-section {
+  width: 100%;
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(8px);
+  padding: 32px 20px;
+  display: flex;
+  justify-content: center;
+  box-shadow: 0 -6px 18px rgba(0,0,0,0.08);
+  margin-top: 40px;
+}
+
+.cargos-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  max-width: var(--max-width);
+  width: 100%;
+  justify-content: center;
+}
+
+.cargo {
+  text-align: center;
+}
+
+.cargo h4 {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0b0b0b;
+}
+
+.cargo p {
+  margin: 0;
+  font-size: 16px;
+  color: #333;
+}
+
+
+  </style>
+</head>
+<body>
+  <!-- Top lime stripe with logo and small photo placeholder -->
+  <div class="top-stripe" role="banner" aria-hidden="false">
+    
+    <!-- top-right black square placeholder (will be replaced by a photo later) -->
+    
+  </div>
+
+  <main>
+    <div class="container" role="main">
+      <!-- LEFT: hero + proposals -->
+      <section class="left" aria-labelledby="main-title">
+        <div class="hero" >
+          <div class="eyebrow">Propuestas — Principios</div>
+          <h1 id="main-title">Propuestas principales</h1>
+          <p class="lead">A continuación verás las propuestas (principios) presentadas de la página original. A medida que bajes, las tarjetas aparecen con una animación ordenada.</p>
+
+          <div class="scroll-hint" id="scrollHint" role="button" tabindex="0" aria-label="Ir a propuestas">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 5v14M19 12l-7 7-7-7" stroke="#333" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Desplazate para ver las propuestas</span>
+          </div>
+        </div>
+
+        <div class="proposals-wrap" aria-live="polite">
+          <div class="proposals-viewport" id="proposalsViewport" tabindex="0">
+
+            <!-- Each .proposal card corresponds to a principle from the source page (1..10) -->
+            <!-- Content taken from the referenced page (principios 1..10). -->
+            <!-- 1 -->
+            <article class="proposal" data-num="1" id="p1" aria-labelledby="p1h">
+  <div class="proposal-header">
+    <span class="num">1</span>
+    <h3 id="p1h">Ministerio de Cultura y Deporte</h3>
+  </div>
+  <p>Organizará torneos deportivos y actividades culturales para fortalecer la unión y la participación escolar.</p>
+</article>
+
+<!-- 2 -->
+<article class="proposal" data-num="2" id="p2" aria-labelledby="p2h">
+  <div class="proposal-header">
+    <span class="num">2</span>
+    <h3 id="p2h">Buzón Estudiantil</h3>
+  </div>
+  <p>Un espacio anónimo donde cada alumno podrá dejar sugerencias, reclamos o ideas para mejorar la escuela.</p>
+</article>
+
+<!-- 3 -->
+<article class="proposal" data-num="3" id="p3" aria-labelledby="p3h">
+  <div class="proposal-header">
+    <span class="num">3</span>
+    <h3 id="p3h">Baños Dignos</h3>
+  </div>
+  <p>Remodelación gradual de los baños, asegurando higiene y que vuelva el espejo para mejorar la comodidad y estética.</p>
+</article>
+
+<!-- 4 -->
+<article class="proposal" data-num="4" id="p4" aria-labelledby="p4h">
+  <div class="proposal-header">
+    <span class="num">4</span>
+    <h3 id="p4h">Intertribus</h3>
+  </div>
+  <p>Reinstalar las Intertribus con la participación de todos los cursos de mañana y tarde, coordinadas con directivos, docentes y el Centro de Estudiantes.</p>
+</article>
+
+<!-- 5 -->
+<article class="proposal" data-num="5" id="p5" aria-labelledby="p5h">
+  <div class="proposal-header">
+    <span class="num">5</span>
+    <h3 id="p5h">Carga Libre</h3>
+  </div>
+  <p>Instalación de torres con lockers y cargadores para todo tipo de celulares, con llave, para cargar de forma segura sin molestar en clases ni salones.</p>
+</article>
+
+<!-- 6 -->
+<article class="proposal" data-num="6" id="p6" aria-labelledby="p6h">
+  <div class="proposal-header">
+    <span class="num">6</span>
+    <h3 id="p6h">Ministerio de Protección al Estudiante</h3>
+  </div>
+  <p>Atenderá casos de bullying, discriminación o agresiones, incluso de docentes o directivos, garantizando apoyo y acompañamiento al alumno.</p>
+</article>
+
+<!-- 7 -->
+<article class="proposal" data-num="7" id="p7" aria-labelledby="p7h">
+  <div class="proposal-header">
+    <span class="num">7</span>
+    <h3 id="p7h">Proyecto de Ambientación Escolar</h3>
+  </div>
+  <p>Decorar la escuela en fechas especiales como patrias, primavera o Halloween, mejorando la estética y el ambiente escolar.</p>
+</article>
+
+<!-- 8 -->
+<article class="proposal" data-num="8" id="p8" aria-labelledby="p8h">
+  <div class="proposal-header">
+    <span class="num">8</span>
+    <h3 id="p8h">Aula Modelo</h3>
+  </div>
+  <p>Incentiva a mantener los salones limpios; el aula más ordenada será premiada con la posibilidad de poner música en el recreo.</p>
+</article>
+
+<!-- 9 -->
+<article class="proposal" data-num="9" id="p9" aria-labelledby="p9h">
+  <div class="proposal-header">
+    <span class="num">9</span>
+    <h3 id="p9h">Aulas Seguras – Ventanas Libres</h3>
+  </div>
+  <p>Reemplazo de barrotes internos por rejas externas para mejorar seguridad, comodidad y modernizar las aulas evitando accidentes.</p>
+</article>
+
+<!-- 10 -->
+<article class="proposal" data-num="10" id="p10" aria-labelledby="p10h">
+  <div class="proposal-header">
+    <span class="num">10</span>
+    <h3 id="p10h">Sala de Voces</h3>
+  </div>
+  <p>Reuniones de delegados para garantizar que todas las opiniones de los estudiantes sean escuchadas y consideradas por el Centro de Estudiantes.</p>
+</article>
+
+<!-- 11 -->
+<article class="proposal" data-num="11" id="p11" aria-labelledby="p11h">
+  <div class="proposal-header">
+    <span class="num">11</span>
+    <h3 id="p11h">Voz Estudiantil – Protege al Padre Mario</h3>
+  </div>
+  <p>Lleva las preocupaciones de los estudiantes sobre seguridad a legislatura y autoridades para mejorar la protección en los alrededores de la escuela.</p>
+</article>
+
+<!-- 12 -->
+<article class="proposal" data-num="12" id="p12" aria-labelledby="p12h">
+  <div class="proposal-header">
+    <span class="num">12</span>
+    <h3 id="p12h">Liga Recreo</h3>
+  </div>
+  <p>Organización de recreos más divertidos con partidos deportivos entre cursos, divididos en dos tiempos de 15 minutos cada uno.</p>
+</article>
+
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- RIGHT: big photo + caption -->
+      <aside class="right" aria-label="Foto y candidato">
+  <div class="big-photo" id="bigPhoto"
+       style="background-image: url('fotoalex/imagen.jpeg'); background-size: cover; background-position: center;">
+    <!-- overlay opcional -->
+    <div class="overlay-label">  </div>
+  </div>
+
+  <div class="candidate-name">Alexander Candidato</div>
+
+  <div style="font-size:13px;color:var(--muted);max-width:420px;text-align:center">
+    
+  </div>
+</aside>
+
+    </div>
+
+  </main>
+
+
+<!-- ---------------------- SECCIÓN: VICEPRESIDENTE ---------------------- -->
+<section class="cargo-vicepresidente" aria-label="Vicepresidente">
+  <div style="height:80vh; display:flex; flex-direction:column; justify-content:center; align-items:center; 
+              max-width:900px; margin:120px auto; padding:80px; 
+              background: linear-gradient(135deg, rgba(191,240,26,0.4), rgba(154,208,20,0.4));
+              backdrop-filter: blur(14px); border-radius:32px; box-shadow:0 20px 50px rgba(0,0,0,0.15);
+              text-align:center;">
+    <h2 style="margin:0 0 24px 0; font-weight:900; font-size:48px; color:#0b0b0b; letter-spacing:1px;">Vicepresidente</h2>
+    <p style="margin:0; font-size:32px; font-weight:600; color:#111;">Eunice Taurel</p>
+  </div>
+</section>
+
+<!-- ---------------------- SECCIÓN: SECRETARIO GENERAL ---------------------- -->
+<section class="cargo-secretario" aria-label="Secretario General">
+  <div style="height:80vh; display:flex; flex-direction:column; justify-content:center; align-items:center; 
+              max-width:900px; margin:120px auto; padding:80px; 
+              background: linear-gradient(135deg, rgba(154,208,20,0.4), rgba(191,240,26,0.4));
+              backdrop-filter: blur(14px); border-radius:32px; box-shadow:0 20px 50px rgba(0,0,0,0.15);
+              text-align:center;">
+    <h2 style="margin:0 0 24px 0; font-weight:900; font-size:48px; color:#0b0b0b; letter-spacing:1px;">Secretario General</h2>
+    <p style="margin:0; font-size:32px; font-weight:600; color:#111;">Antonella Sant Cruz</p>
+  </div>
+</section>
+
+
+<!-- ---------------------- SECCIÓN: SECRETARIA GENERAL ---------------------- -->
+<section class="cargo-secretaria-general" aria-label="Secretaria General">
+  <div style="height:80vh; display:flex; flex-direction:column; justify-content:center; align-items:center; 
+              max-width:900px; margin:120px auto; padding:80px; 
+              background: linear-gradient(135deg, rgba(191,240,26,0.4), rgba(154,208,20,0.4));
+              backdrop-filter: blur(14px); border-radius:32px; box-shadow:0 20px 50px rgba(0,0,0,0.15);
+              text-align:center;">
+    <h2 style="margin:0 0 24px 0; font-weight:900; font-size:48px; color:#0b0b0b; letter-spacing:1px;">Secretaria General</h2>
+    <p style="margin:0; font-size:32px; font-weight:600; color:#111;">Maia Fernandez</p>
+  </div>
+</section>
+
+<!-- ---------------------- SECCIÓN: SECRETARIA PRINCIPAL ---------------------- -->
+<section class="cargo-secretaria-principal" aria-label="Secretaria Principal">
+  <div style="height:80vh; display:flex; flex-direction:column; justify-content:center; align-items:center; 
+              max-width:900px; margin:120px auto; padding:80px; 
+              background: linear-gradient(135deg, rgba(154,208,20,0.4), rgba(191,240,26,0.4));
+              backdrop-filter: blur(14px); border-radius:32px; box-shadow:0 20px 50px rgba(0,0,0,0.15);
+              text-align:center;">
+    <h2 style="margin:0 0 24px 0; font-weight:900; font-size:48px; color:#0b0b0b; letter-spacing:1px;">Secretaria Principal</h2>
+    <p style="margin:0; font-size:32px; font-weight:600; color:#111;">Zoe Tolosa</p>
+  </div>
+</section>
+
+
+  <!-- floating helpful card -->
+  <div class="floating-card" role="note" aria-hidden="true">
+    <div class="dot" aria-hidden="true"></div>
+    <div style="font-weight:700;">Principios</div>
+    <div style="color:var(--muted);margin-left:8px;">1 → 10</div>
+  </div>
+
+  <div class="stripe-anim" aria-hidden="true"></div>
+
+  <script>
+    // Wait until DOM ready
+    document.addEventListener('DOMContentLoaded', function(){
+      // Add loaded class for initial hero entrance
+      requestAnimationFrame(()=> document.body.classList.add('loaded'));
+
+      const viewport = document.getElementById('proposalsViewport');
+      const proposals = document.querySelectorAll('.proposal');
+
+      // Use IntersectionObserver to add .in-view when a proposal appears
+      const ioOptions = {
+        root: viewport,
+        rootMargin: '0px 0px -20% 0px',
+        threshold: 0.15
+      };
+
+      const observer = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add('in-view');
+            // optional: unobserve once visible so the entrance plays only once
+            observer.unobserve(entry.target);
+          }
+        });
+      }, ioOptions);
+
+      proposals.forEach(p => observer.observe(p));
+
+      // Scroll hint: scroll to first proposal
+      const scrollHint = document.getElementById('scrollHint');
+      scrollHint.addEventListener('click', ()=> {
+        const first = document.querySelector('.proposal');
+        if(first) first.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+      scrollHint.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter' || e.key === ' ') scrollHint.click();
+      });
+
+      // Keyboard navigation inside proposals-viewport (page up/down)
+      viewport.addEventListener('keydown', (e)=>{
+        if(e.key === 'PageDown'){
+          viewport.scrollBy({ top: viewport.clientHeight * 0.8, behavior:'smooth' });
+        } else if(e.key === 'PageUp'){
+          viewport.scrollBy({ top: -viewport.clientHeight * 0.8, behavior:'smooth' });
+        }
+      });
+
+      // Top small photo placeholder click: open file selector to replace photo
+      const topPlaceholder = document.getElementById('topPlaceholder');
+      const bigPhoto = document.getElementById('bigPhoto');
+
+      // Create an invisible file input to allow replacing placeholders with images quickly
+      const fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.accept = 'image/*';
+      fileInput.style.display = 'none';
+      document.body.appendChild(fileInput);
+
+      function setImageOnElements(imgURL){
+        // set as background for both placeholders
+        topPlaceholder.style.backgroundImage = 'url("' + imgURL + '")';
+        topPlaceholder.style.backgroundSize = 'cover';
+        topPlaceholder.style.backgroundPosition = 'center';
+
+        bigPhoto.style.backgroundImage = 'url("' + imgURL + '")';
+        bigPhoto.style.backgroundSize = 'cover';
+        bigPhoto.style.backgroundPosition = 'center';
+        // remove overlay label text if image present
+        const label = bigPhoto.querySelector('.overlay-label');
+        if(label) label.style.display = 'none';
+      }
+
+      topPlaceholder.addEventListener('click', ()=>{
+        fileInput.click();
+      });
+
+      bigPhoto.addEventListener('click', ()=> fileInput.click());
+
+      fileInput.addEventListener('change', (ev)=>{
+        const f = ev.target.files && ev.target.files[0];
+        if(!f) return;
+        const url = URL.createObjectURL(f);
+        setImageOnElements(url);
+      });
+
+      // Add subtle parallax for big-photo on scroll
+      window.addEventListener('scroll', ()=>{
+        const rect = bigPhoto.getBoundingClientRect();
+        const windowCenter = window.innerHeight / 2;
+        const dist = rect.top - windowCenter;
+        const maxShift = 18;
+        const shift = Math.max(-maxShift, Math.min(maxShift, dist * -0.02));
+        bigPhoto.style.transform = `translateY(${shift}px)`;
+      });
+
+      // Accessibility: allow focusing the proposals-viewport
+      viewport.setAttribute('tabindex','0');
+
+    });
+  </script>
+</body>
+</html>
